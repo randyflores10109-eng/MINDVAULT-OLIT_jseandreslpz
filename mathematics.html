@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics | MINDVAULT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cambria', 'Times New Roman', serif;
+        }
+        
+        :root {
+            --primary: #1565c0;
+            --secondary: #1976d2;
+            --light: #e3f2fd;
+            --dark: #0d47a1;
+        }
+        
+        body {
+            background: #f8f9fa;
+            color: #333;
+        }
+        
+        .math-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header-nav {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        /* BRANCHES NAVIGATION */
+        .branches-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .branch-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+            border-left: 6px solid var(--primary);
+        }
+        
+        .branch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .branch-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 12px;
+            color: var(--primary);
+        }
+        
+        /* FORMULA SECTIONS */
+        .formula-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .formula-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .formula-title {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .formula-explanation {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* GEOMETRY SHAPES */
+        .shapes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .shape-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+        }
+        
+        .shape-diagram {
+            height: 120px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .circle {
+            width: 100px;
+            height: 100px;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .circle::after {
+            content: 'r';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 90px solid var(--primary);
+            position: relative;
+        }
+        
+        .triangle::after {
+            content: 'h';
+            position: absolute;
+            bottom: -110px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        /* CALCULUS SECTION */
+        .calculus-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+        }
+        
+        .calculus-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .calculus-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .calculus-table tr:hover {
+            background: var(--light);
+        }
+        
+        /* PRACTICE PROBLEMS */
+        .problem-box {
+            background: #fff3e0;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .solution {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .show-solution {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .formula-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .shapes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-link {
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="math-header">
+        <h1>∫ Mathematics Reference</h1>
+        <p>Complete guide to formulas, theorems, and problem-solving</p>
+        <div class="header-nav">
+            <a href="index.html" class="nav-link">🏠 Home</a>
+            <a href="subjects.html" class="nav-link">📚 My Subjects</a>
+            <a href="reference.html" class="nav-link">📖 All Reference</a>
+            <a href="quick-access.html" class="nav-link">⚡ Quick Access</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- BRANCHES NAVIGATION -->
+        <h2 style="color: var(--primary); margin: 20px 0 30px 0;">📚 Mathematics Branches</h2>
+        <div class="branches-nav">
+            <a href="#algebra" class="branch-card">
+                <div class="branch-icon">𝑥</div>
+                <h3>Algebra</h3>
+                <p>Equations, functions, polynomials, and algebraic structures</p>
+            </a>
+            
+            <a href="#geometry" class="branch-card">
+                <div class="branch-icon">△</div>
+                <h3>Geometry</h3>
+                <p>Shapes, angles, proofs, and spatial relationships</p>
+            </a>
+            
+            <a href="#calculus" class="branch-card">
+                <div class="branch-icon">∫</div>
+                <h3>Calculus</h3>
+                <p>Derivatives, integrals, limits, and rates of change</p>
+            </a>
+            
+            <a href="#statistics" class="branch-card">
+                <div class="branch-icon">📊</div>
+                <h3>Statistics</h3>
+                <p>Data analysis, probability, distributions, and inference</p>
+            </a>
+        </div>
+        
+        <!-- ALGEBRA SECTION -->
+        <div id="algebra" class="formula-section">
+            <h2 style="color: var(--primary); margin-bottom: 25px;">𝑥 Algebra</h2>
+            
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <div class="formula-title">Quadratic Formula</div>
+                    <div class="formula">x = [-b ± √(b² - 4ac)] / 2a</div>
+                    <div class="formula-explanation">
+                        Solves equations of form ax² + bx + c = 0<br>
+                        <strong>Discriminant:</strong> b² - 4ac
+                    </div>
+                </div>
+                
+                <div class="formula-card">
+                    <div class="formula-title">Distance Formula</div>
+                    <div class="formula">d = √[(x₂ - x₁)² + (y₂ - y₁)²]</div>
+                    <div class="formula-explanation">
+                        Distance between points (x₁, y₁) and (x₂, y₂) in coordinate plane
+                    </div>
+                </div>
+                
+                <div class="formula-card">
+                    <div class="formula-title">Slope Formula</div>
+                    <div class="formula">m = (y₂ - y₁) / (x₂ - x₁)</div>
+                    <div class="formula-explanation">
+                        Slope of line through points (x₁, y₁) and (x₂, y₂)<br>
+                        <strong>m > 0:</strong> increasing, <strong>m < 0:</strong> decreasing
+                    </div>
+                </div>
+            </div>
+            
+            <div class="problem-box">
+                <h4>📝 Practice Problem</h4>
+                <p>Solve the quadratic equation: 2x² - 4x - 6 = 0</p>
+                <button class="show-solution" onclick="toggleSolution('sol1')">Show Solution</button>
+                <div id="sol1" class="solution">
+                    <p><strong>Step 1:</strong> Identify a=2, b=-4, c=-6</p>
+                    <p><strong>Step 2:</strong> Discriminant = b² - 4ac = (-4)² - 4(2)(-6) = 16 + 48 = 64</p>
+                    <p><strong>Step 3:</strong> x = [4 ± √64] / (2×2) = [4 ± 8] / 4</p>
+                    <p><strong>Step 4:</strong> x₁ = (4 + 8)/4 = 3, x₂ = (4 - 8)/4 = -1</p>
+                    <p><strong>Answer:</strong> x = 3 or x = -1</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- GEOMETRY SECTION -->
+        <div id="geometry" class="formula-section">
+            <h2 style="color: var(--primary); margin-bottom: 25px;">△ Geometry</h2>
+            
+            <div class="shapes-grid">
+                <div class="shape-card">
+                    <h4>Circle</h4>
+                    <div class="shape-diagram">
+                        <div class="circle"></div>
+                    </div>
+                    <p><strong>Area:</strong> A = πr²</p>
+                    <p><strong>Circumference:</strong> C = 2πr</p>
+                </div>
+                
+                <div class="shape-card">
+                    <h4>Triangle</h4>
+                    <div class="shape-diagram">
+                        <div class="triangle"></div>
+                    </div>
+                    <p><strong>Area:</strong> A = ½ × b × h</p>
+                    <p><strong>Perimeter:</strong> P = a + b + c</p>
+                </div>
+                
+                <div class="shape-card">
+                    <h4>Rectangle</h4>
+                    <div style="width: 100px; height: 60px; border: 3px solid var(--primary); margin: 15px auto;"></div>
+                    <p><strong>Area:</strong> A = l × w</p>
+                    <p><strong>Perimeter:</strong> P = 2(l + w)</p>
+                </div>
+            </div>
+            
+            <h3 style="color: var(--dark); margin: 30px 0 15px 0;">Essential Theorems</h3>
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <div class="formula-title">Pythagorean Theorem</div>
+                    <div class="formula">a² + b² = c²</div>
+                    <div class="formula-explanation">
+                        For right triangles only<br>
+                        c = hypotenuse, a & b = legs
+                    </div>
+                </div>
+                
+                <div class="formula-card">
+                    <div class="formula-title">Triangle Angle Sum</div>
+                    <div class="formula">∠A + ∠B + ∠C = 180°</div>
+                    <div class="formula-explanation">
+                        Sum of interior angles in any triangle = 180°
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CALCULUS SECTION -->
+        <div id="calculus" class="formula-section">
+            <h2 style="color: var(--primary); margin-bottom: 25px;">∫ Calculus</h2>
+            
+            <h3 style="color: var(--dark); margin: 20px 0 15px 0;">Derivative Rules</h3>
+            <table class="calculus-table">
+                <tr>
+                    <th>Function</th>
+                    <th>Derivative</th>
+                    <th>Rule</th>
+                </tr>
+                <tr>
+                    <td>f(x) = xⁿ</td>
+                    <td>f'(x) = n·xⁿ⁻¹</td>
+                    <td>Power Rule</td>
+                </tr>
+                <tr>
+                    <td>f(x) = sin(x)</td>
+                    <td>f'(x) = cos(x)</td>
+                    <td>Trigonometric</td>
+                </tr>
+                <tr>
+                    <td>f(x) = eˣ</td>
+                    <td>f'(x) = eˣ</td>
+                    <td>Exponential</td>
+                </tr>
+                <tr>
+                    <td>f(x) = ln(x)</td>
+                    <td>f'(x) = 1/x</td>
+                    <td>Logarithmic</td>
+                </tr>
+            </table>
+            
+            <h3 style="color: var(--dark); margin: 30px 0 15px 0;">Integral Formulas</h3>
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <div class="formula-title">Power Rule for Integration</div>
+                    <div class="formula">∫ xⁿ dx = xⁿ⁺¹/(n+1) + C</div>
+                    <div class="formula-explanation">
+                        For n ≠ -1<br>
+                        C = constant of integration
+                    </div>
+                </div>
+                
+                <div class="formula-card">
+                    <div class="formula-title">Fundamental Theorem</div>
+                    <div class="formula">∫ₐᵇ f'(x) dx = f(b) - f(a)</div>
+                    <div class="formula-explanation">
+                        Connects derivatives and integrals<br>
+                        Area under curve from a to b
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- STATISTICS SECTION -->
+        <div id="statistics" class="formula-section">
+            <h2 style="color: var(--primary); margin-bottom: 25px;">📊 Statistics</h2>
+            
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <div class="formula-title">Mean (Average)</div>
+                    <div class="formula">μ = Σx / n</div>
+                    <div class="formula-explanation">
+                        Sum of all values divided by count<br>
+                        Also called arithmetic mean
+                    </div>
+                </div>
+                
+                <div class="formula-card">
+                    <div class="formula-title">Standard Deviation</div>
+                    <div class="formula">σ = √[Σ(x - μ)² / n]</div>
+                    <div class="formula-explanation">
+                        Measure of data spread<br>
+                        Low σ = clustered, high σ = spread out
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="color: var(--dark); margin: 30px 0 15px 0;">Probability Basics</h3>
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <div class="formula-title">Probability</div>
+                    <div class="formula">P(A) = n(A) / n(S)</div>
+                    <div class="formula-explanation">
+                        Favorable outcomes ÷ Total outcomes<br>
+                        0 ≤ P(A) ≤ 1
+                    </div>
+                </div>
+                
+                <div class="formula-card">
+                    <div class="formula-title">Conditional Probability</div>
+                    <div class="formula">P(A|B) = P(A∩B) / P(B)</div>
+                    <div class="formula-explanation">
+                        Probability of A given B occurred<br>
+                        "Probability of A conditioned on B"
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin: 50px 0;">
+            <a href="index.html" style="display: inline-block; padding: 12px 30px; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; margin: 0 10px;">← Back to Home</a>
+            <a href="reference.html" style="display: inline-block; padding: 12px 30px; background: var(--secondary); color: white; text-decoration: none; border-radius: 8px; margin: 0 10px;">📖 All Subjects</a>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Toggle solution visibility
+        function toggleSolution(id) {
+            const solution = document.getElementById(id);
+            const button = event.target;
+            
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+                button.textContent = 'Show Solution';
+            } else {
+                solution.style.display = 'block';
+                button.textContent = 'Hide Solution';
+            }
+        }
+        
+        // Highlight current section in view
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.formula-section');
+            const navLinks = document.querySelectorAll('.branch-card');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+         

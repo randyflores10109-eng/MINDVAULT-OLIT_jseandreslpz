@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Subjects | MINDVAULT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f7ff;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #3949ab 0%, #1a237e 100%);
+            color: white;
+            padding: 30px 20px;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .subject-form {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .add-btn {
+            background: #3949ab;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .subject-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 6px solid #3949ab;
+        }
+        
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .subject-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .subject-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1a237e;
+        }
+        
+        .topic-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .topic-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4caf50;
+            border-radius: 4px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>📚 My Subjects</h1>
+            <a href="index.html" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="subject-form">
+            <h2 style="color: #1a237e; margin-bottom: 20px;">➕ Add New Subject</h2>
+            <div class="form-row">
+                <div>
+                    <label>Subject Name</label>
+                    <input type="text" placeholder="e.g., Organic Chemistry">
+                </div>
+                <div>
+                    <label>Subject Color</label>
+                    <select>
+                        <option>Blue Theme</option>
+                        <option>Green Theme</option>
+                        <option>Purple Theme</option>
+                        <option>Orange Theme</option>
+                    </select>
+                </div>
+            </div>
+            <label>Initial Topics (comma separated)</label>
+            <input type="text" placeholder="e.g., Periodic Table, Chemical Bonds, Reactions">
+            <label>Notes (Optional)</label>
+            <textarea placeholder="Any notes about this subject..." rows="3"></textarea>
+            <button class="add-btn">➕ Add Subject to My List</button>
+        </div>
+        
+        <h2 style="color: #1a237e; margin: 40px 0 20px 0;">📖 My Study Subjects</h2>
+        
+        <div class="subjects-grid">
+            <div class="subject-card" style="border-left-color: #1565c0;">
+                <div class="subject-header">
+                    <div>
+                        <div class="subject-name">Mathematics</div>
+                        <div style="color: #666; font-size: 0.9rem;">12 topics</div>
+                    </div>
+                    <div class="subject-icon" style="background: #e3f2fd; color: #1565c0;">∫</div>
+                </div>
+                <ul class="topic-list">
+                    <li>Calculus Basics <span style="color: #4caf50;">✓</span></li>
+                    <li>Linear Algebra <span style="color: #ff9800;">•</span></li>
+                    <li>Statistics <span style="color: #9e9e9e;">○</span></li>
+                    <li>Geometry <span style="color: #9e9e9e;">○</span></li>
+                </ul>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 40%"></div>
+                </div>
+                <div style="color: #666; font-size: 0.9rem;">40% complete</div>
+            </div>
+            
+            <div class="subject-card" style="border-left-color: #388e3c;">
+                <div class="subject-header">
+                    <div>
+                        <div class="subject-name">Chemistry</div>
+                        <div style="color: #666; font-size: 0.9rem;">8 topics</div>
+                    </div>
+                    <div class="subject-icon" style="background: #e8f5e9; color: #388e3c;">⚗️</div>
+                </div>
+                <ul class="topic-list">
+                    <li>Periodic Table <span style="color: #4caf50;">✓</span></li>
+                    <li>Chemical Bonds <span style="color: #4caf50;">✓</span></li>
+                    <li>Organic Compounds <span style="color: #ff9800;">•</span></li>
+                    <li>Reactions <span style="color: #9e9e9e;">○</span></li>
+                </ul>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%"></div>
+                </div>
+                <div style="color: #666; font-size: 0.9rem;">60% complete</div>
+            </div>
+            
+            <div class="subject-card" style="border-left-color: #7b1fa2;">
+                <div class="subject-header">
+                    <div>
+                        <div class="subject-name">Physics</div>
+                        <div style="color: #666; font-size: 0.9rem;">10 topics</div>
+                    </div>
+                    <div class="subject-icon" style="background: #f3e5f5; color: #7b1fa2;">⚛️</div>
+                </div>
+                <ul class="topic-list">
+                    <li>Newton's Laws <span style="color: #4caf50;">✓</span></li>
+                    <li>Thermodynamics <span style="color: #ff9800;">•</span></li>
+                    <li>Electromagnetism <span style="color: #9e9e9e;">○</span></li>
+                    <li>Optics <span style="color: #9e9e9e;">○</span></li>
+                </ul>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 30%"></div>
+                </div>
+                <div style="color: #666; font-size: 0.9rem;">30% complete</div>
+            </div>
+            
+            <div class="subject-card" style="border-left-color: #d81b60;">
+                <div class="subject-header">
+                    <div>
+                        <div class="subject-name">English Literature</div>
+                        <div style="color: #666; font-size: 0.9rem;">6 topics</div>
+                    </div>
+                    <div class="subject-icon" style="background: #fce4ec; color: #d81b60;">📚</div>
+                </div>
+                <ul class="topic-list">
+                    <li>Poetry Analysis <span style="color: #4caf50;">✓</span></li>
+                    <li>Shakespeare <span style="color: #ff9800;">•</span></li>
+                    <li>Modern Novels <span style="color: #9e9e9e;">○</span></li>
+                </ul>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 50%"></div>
+                </div>
+                <div style="color: #666; font-size: 0.9rem;">50% complete</div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin: 50px 0;">
+            <a href="index.html" style="display: inline-block; padding: 12px 30px; background: #3949ab; color: white; text-decoration: none; border-radius: 8px;">← Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

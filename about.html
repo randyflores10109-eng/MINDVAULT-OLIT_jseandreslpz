@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About MINDVAULT | Help & Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f8f9fa;
+            color: #333;
+        }
+        
+        .about-header {
+            background: linear-gradient(135deg, #5d4037 0%, #8d6e63 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .about-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        h2 {
+            color: #5d4037;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #d7ccc8;
+            padding-bottom: 10px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .step-box {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #5d4037;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+        }
+        
+        .faq-item {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+        
+        .faq-question {
+            color: #5d4037;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .submit-btn {
+            background: #5d4037;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .tech-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .spec-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="about-header">
+        <h1>ℹ️ About MINDVAULT</h1>
+        <p>Your Complete Offline Study System - Help & Guide</p>
+        <a href="index.html" class="back-btn">← Back to Dashboard</a>
+    </div>
+    
+    <div class="container">
+        <div class="about-card">
+            <h2>🎯 What is MINDVAULT?</h2>
+            <p>MINDVAULT is a <strong>complete offline study system</strong> designed for students who need reliable access to study materials without internet connectivity.</p>
+            
+            <p>It combines:</p>
+            <ul class="feature-list">
+                <li>📚 <strong>Personal Study Planner</strong> - Organize your subjects and topics</li>
+                <li>🔬 <strong>Reference Library</strong> - Access essential formulas and concepts</li>
+                <li>🛠️ <strong>Study Tools</strong> - Timer, flashcards, calculator, and notes</li>
+                <li>📊 <strong>Progress Tracking</strong> - Monitor your study habits and improvement</li>
+            </ul>
+        </div>
+        
+        <div class="about-card" id="howto">
+            <h2>🚀 How to Use MINDVAULT</h2>
+            
+            <div class="step-box">
+                <div class="step-number">1</div>
+                <strong>Download & Setup</strong>
+                <p>Download the MINDVAULT folder and save it anywhere on your device. Open <code>index.html</code> in any web browser.</p>
+            </div>
+            
+            <div class="step-box">
+                <div class="step-number">2</div>
+                <strong>Customize Your Study</strong>
+                <p>Go to <a href="subjects.html" style="color: #5d4037;">My Subjects</a> and add the subjects you're studying. Create topics for each subject.</p>
+            </div>
+            
+            <div class="step-box">
+                <div class="step-number">3</div>
+                <strong>Use Study Tools</strong>
+                <p>Visit <a href="study-tools.html" style="color: #5d4037;">Study Tools</a> to use the focus timer, flashcards, notes, and calculator.</p>
+            </div>
+            
+            <div class="step-box">
+                <div class="step-number">4</div>
+                <strong>Access Reference Materials</strong>
+                <p>Use the <a href="reference.html" style="color: #5d4037;">Reference Library</a> for formulas, concepts, and quick guides.</p>
+            </div>
+        </div>
+        
+        <div class="about-card" id="faq">
+            <h2>❓ Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Does it really work without internet?
+                    <span>➕</span>
+                </div>
+                <p style="margin-top: 10px; display: none;">Yes! MINDVAULT is 100% offline. Once downloaded, all files work locally on your device. No internet connection is ever required.</p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I use it on my phone?
+                    <span>➕</span>
+                </div>
+                <p style="margin-top: 10px; display: none;">Absolutely! MINDVAULT works on all devices - phones, tablets, and computers. Just open the HTML files in your mobile browser.</p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Is my data saved?
+                    <span>➕</span>
+                </div>
+                <p style="margin-top: 10px; display: none;">In this HTML-only version, data is simulated. In a full implementation with JavaScript, all data would save locally on your device.</p>
+            </div>
+        </div>
+        
+        <div class="about-card">
+            <h2>💻 Technical Specifications</h2>
+            
+            <div class="tech-specs">
+                <div class="spec-card">
+                    <div style="font-size: 2rem;">📁</div>
+                    <strong>File Format</strong>
+                    <p>HTML/CSS Only</p>
+                </div>
+                
+                <div class="spec-card">
+                    <div style="font-size: 2rem;">🔌</div>
+                    <strong>Internet Required</strong>
+                    <p>None</p>
+                </div>
+                
+                <div class="spec-card">
+                    <div style="font-size: 2rem;">📱</div>
+                    <strong>Device Support</strong>
+                    <p>All Browsers</p>
+                </div>
+                
+                <div class="spec-card">
+                    <div style="font-size: 2rem;">🛡️</div>
+                    <strong>Data Privacy</strong>
+                    <p>100% Local</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-card" id="contact">
+            <h2>📞 Contact & Feedback</h2>
+            <p>This is a student project for academic purposes. For questions or feedback about the concept:</p>
+            
+            <div class="contact-form">
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Your Email">
+                <textarea placeholder="Your Message..." rows="4"></textarea>
+                <button class="submit-btn">Send Message</button>
+            </div>
+            
+            <p style="margin-top: 20px; color: #666; font-size: 0.9rem;">
+                Note: This is a static HTML demonstration. In a real implementation, this form would connect to a backend system.
+            </p>
+        </div>
+        
+        <div style="text-align: center; margin: 50px 0;">
+            <a href="index.html" style="display: inline-block; padding: 12px 30px; background: #5d4037; color: white; text-decoration: none; border-radius: 8px;">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const answer = this.querySelector('p');
+                const icon = this.querySelector('.faq-question span');
+                
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.textContent = '➕';
+                } else {
+                    answer.style.display = 'block';
+                    icon.textContent = '➖';
+                }
+            });
+        });
+        
+        // Form submission (demo only)
+        document.querySelector('.submit-btn').addEventListener('click', function() {
+            alert('Thank you for your feedback! In a real implementation, this would send your message.\n\nThis demo shows the user interface only.');
+        });
+    </script>
+</body>
+</html>

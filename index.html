@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINDVAULT | Your Offline Study Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #00897b;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3f2fd 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #311b92 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        /* DASHBOARD */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            padding: 15px;
+            border-radius: 12px;
+            background: var(--light);
+        }
+        
+        .math-icon { background: #e3f2fd; color: #1565c0; }
+        .science-icon { background: #f3e5f5; color: #7b1fa2; }
+        .tools-icon { background: #fff3e0; color: #ef6c00; }
+        .ref-icon { background: #e8f5e9; color: #388e3c; }
+        
+        h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* QUICK LINKS */
+        .quick-links {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .link-item {
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .link-item:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 40px;
+        }
+        
+        .offline-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">🧠</div>
+            <h1>MINDVAULT</h1>
+            <p class="tagline">Your Complete Offline Study System</p>
+            <div class="nav-buttons">
+                <a href="subjects.html" class="nav-btn">📚 My Subjects</a>
+                <a href="study-tools.html" class="nav-btn">🛠️ Study Tools</a>
+                <a href="reference.html" class="nav-btn">📖 Reference</a>
+                <a href="about.html" class="nav-btn">ℹ️ About</a>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h2 style="color: var(--primary); margin: 30px 0 20px 0;">🎯 Study Dashboard</h2>
+        
+        <div class="dashboard">
+            <a href="mathematics.html" class="dashboard-card">
+                <div class="card-icon math-icon">∫</div>
+                <h3>Mathematics</h3>
+                <p>Formulas, theorems, and problem-solving guides for all levels.</p>
+                <div style="margin-top: 15px; color: var(--secondary); font-weight: bold;">12 topics →</div>
+            </a>
+            
+            <a href="reference.html#science" class="dashboard-card">
+                <div class="card-icon science-icon">🔬</div>
+                <h3>Science Hub</h3>
+                <p>Chemistry, Biology, Physics - complete reference guides.</p>
+                <div style="margin-top: 15px; color: var(--secondary); font-weight: bold;">45 topics →</div>
+            </a>
+            
+            <a href="study-tools.html" class="dashboard-card">
+                <div class="card-icon tools-icon">⏱️</div>
+                <h3>Study Tools</h3>
+                <p>Timer, flashcards, calculator, notes - everything you need.</p>
+                <div style="margin-top: 15px; color: var(--secondary); font-weight: bold;">8 tools →</div>
+            </a>
+            
+            <a href="reference.html" class="dashboard-card">
+                <div class="card-icon ref-icon">📋</div>
+                <h3>Quick Reference</h3>
+                <p>Formulas, constants, conversions - all in one place.</p>
+                <div style="margin-top: 15px; color: var(--secondary); font-weight: bold;">Quick access →</div>
+            </a>
+        </div>
+        
+        <div class="quick-links">
+            <h3 style="color: var(--primary); margin-bottom: 20px;">🚀 Quick Access</h3>
+            <div class="links-grid">
+                <a href="reference.html#math" class="link-item">
+                    <span>∫</span> Math Formulas
+                </a>
+                <a href="reference.html#chemistry" class="link-item">
+                    <span>⚗️</span> Chemistry
+                </a>
+                <a href="reference.html#biology" class="link-item">
+                    <span>🧬</span> Biology
+                </a>
+                <a href="study-tools.html#timer" class="link-item">
+                    <span>⏱️</span> Focus Timer
+                </a>
+                <a href="study-tools.html#flashcards" class="link-item">
+                    <span>📇</span> Flashcards
+                </a>
+                <a href="about.html#howto" class="link-item">
+                    <span>❓</span> How to Use
+                </a>
+            </div>
+        </div>
+        
+        <div style="background: #e8f5e9; padding: 25px; border-radius: 15px; margin: 40px 0;">
+            <h3 style="color: #2e7d32; margin-bottom: 15px;">💡 Getting Started</h3>
+            <p>1. Bookmark this page for quick access</p>
+            <p>2. Add subjects you're studying in <a href="subjects.html" style="color: var(--secondary);">My Subjects</a></p>
+            <p>3. Use the <a href="study-tools.html" style="color: var(--secondary);">Study Tools</a> for better focus</p>
+            <p>4. All data stays on your device - works 100% offline!</p>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>MINDVAULT • Your Offline Study Companion</p>
+            <div class="offline-badge">🛡️ Works Without Internet</div>
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                <a href="about.html" style="color: #666; text-decoration: none;">About</a> • 
+                <a href="about.html#contact" style="color: #666; text-decoration: none;">Contact</a> • 
+                <a href="about.html#help" style="color: #666; text-decoration: none;">Help</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

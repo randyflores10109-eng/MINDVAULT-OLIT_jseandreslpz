@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tools | MINDVAULT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f0f4ff;
+            color: #333;
+        }
+        
+        .tools-header {
+            background: linear-gradient(135deg, #00897b 0%, #00695c 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .back-link {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 15px;
+            border-radius: 12px;
+        }
+        
+        .timer-icon { background: #fff3e0; color: #ef6c00; }
+        .flash-icon { background: #e8f5e9; color: #388e3c; }
+        .note-icon { background: #f3e5f5; color: #7b1fa2; }
+        .calc-icon { background: #e3f2fd; color: #1565c0; }
+        
+        h2 {
+            color: #00695c;
+            margin-bottom: 10px;
+        }
+        
+        .timer-display {
+            font-size: 3rem;
+            font-family: monospace;
+            text-align: center;
+            margin: 20px 0;
+            color: #333;
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .timer-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .start-btn { background: #4caf50; color: white; }
+        .pause-btn { background: #ff9800; color: white; }
+        .reset-btn { background: #f44336; color: white; }
+        
+        .flashcard {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .card-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .note-area {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-top: 15px;
+            resize: vertical;
+        }
+        
+        .calc-display {
+            background: #222;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1.5rem;
+            text-align: right;
+            margin: 15px 0;
+            min-height: 60px;
+        }
+        
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        .calc-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #e0e0e0;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .calc-btn:hover {
+            background: #d0d0d0;
+        }
+        
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tools-header">
+        <h1>🛠️ Study Tools</h1>
+        <p>Essential tools for effective studying - all work offline</p>
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </div>
+    
+    <div class="container">
+        <div class="tools-grid">
+            <!-- POMODORO TIMER -->
+            <div class="tool-card" id="timer">
+                <div class="tool-icon timer-icon">⏱️</div>
+                <h2>Focus Timer</h2>
+                <p>Pomodoro technique timer for focused study sessions</p>
+                
+                <div class="timer-display">25:00</div>
+                
+                <div class="timer-controls">
+                    <button class="timer-btn start-btn">▶ Start</button>
+                    <button class="timer-btn pause-btn">⏸ Pause</button>
+                    <button class="timer-btn reset-btn">↺ Reset</button>
+                </div>
+                
+                <div style="margin-top: 20px; color: #666; font-size: 0.9rem;">
+                    <div>Session: <strong>1</strong> of 4</div>
+                    <div>Next break in: <strong>25 minutes</strong></div>
+                </div>
+            </div>
+            
+            <!-- FLASHCARDS -->
+            <div class="tool-card" id="flashcards">
+                <div class="tool-icon flash-icon">📇</div>
+                <h2>Flashcards</h2>
+                <p>Create and review flashcards for any subject</p>
+                
+                <div class="flashcard">
+                    <div id="card-content">
+                        <h3 style="margin-bottom: 10px;">What is Photosynthesis?</h3>
+                        <p style="color: #666;">(Click to reveal answer)</p>
+                    </div>
+                </div>
+                
+                <div class="card-controls">
+                    <button onclick="flipCard()">🔄 Flip Card</button>
+                    <button>➡ Next Card</button>
+                </div>
+                
+                <div style="margin-top: 20px; color: #666;">
+                    Card 1 of 12 • 25% mastered
+                </div>
+            </div>
+            
+            <!-- NOTES -->
+            <div class="tool-card">
+                <div class="tool-icon note-icon">📝</div>
+                <h2>Quick Notes</h2>
+                <p>Take notes during your study sessions</p>
+                
+                <textarea class="note-area" placeholder="Type your notes here..."></textarea>
+                
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button style="padding: 10px 20px; background: #00897b; color: white; border: none; border-radius: 6px;">💾 Save Note</button>
+                    <button style="padding: 10px 20px; background: #666; color: white; border: none; border-radius: 6px;">🗑️ Clear</button>
+                </div>
+            </div>
+            
+            <!-- CALCULATOR -->
+            <div class="tool-card">
+                <div class="tool-icon calc-icon">🧮</div>
+                <h2>Calculator</h2>
+                <p>Quick calculations for math and science</p>
+                
+                <div class="calc-display">0</div>
+                
+                <div class="calc-buttons">
+                    <button class="calc-btn">7</button>
+                    <button class="calc-btn">8</button>
+                    <button class="calc-btn">9</button>
+                    <button class="calc-btn">/</button>
+                    <button class="calc-btn">4</button>
+                    <button class="calc-btn">5</button>
+                    <button class="calc-btn">6</button>
+                    <button class="calc-btn">*</button>
+                    <button class="calc-btn">1</button>
+                    <button class="calc-btn">2</button>
+                    <button class="calc-btn">3</button>
+                    <button class="calc-btn">-</button>
+                    <button class="calc-btn">0</button>
+                    <button class="calc-btn">.</button>
+                    <button class="calc-btn">=</button>
+                    <button class="calc-btn">+</button>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin: 50px 0;">
+            <a href="index.html" style="display: inline-block; padding: 12px 30px; background: #00897b; color: white; text-decoration: none; border-radius: 8px;">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        // Simple flashcard functionality
+        let cardFlipped = false;
+        
+        function flipCard() {
+            const cardContent = document.getElementById('card-content');
+            if (!cardFlipped) {
+                cardContent.innerHTML = `
+                    <h3 style="margin-bottom: 10px;">Answer:</h3>
+                    <p>The process by which plants convert light energy into chemical energy.</p>
+                    <p style="color: #388e3c; margin-top: 10px;"><strong>Formula:</strong> 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</p>
+                `;
+                cardFlipped = true;
+            } else {
+                cardContent.innerHTML = `
+                    <h3 style="margin-bottom: 10px;">What is Photosynthesis?</h3>
+                    <p style="color: #666;">(Click to reveal answer)</p>
+                `;
+                cardFlipped = false;
+            }
+        }
+        
+        // Timer functionality
+        let timerRunning = false;
+        let timeLeft = 25 * 60; // 25 minutes in seconds
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.querySelector('.timer-display').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        document.querySelector('.start-btn').addEventListener('click', function() {
+            if (!timerRunning) {
+                timerRunning = true;
+                this.textContent = '⏸ Pause';
+                startTimer();
+            }
+        });
+        
+        function startTimer() {
+            if (timerRunning && timeLeft > 0) {
+                setTimeout(function() {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    startTimer();
+                }, 1000);
+            } else if (timeLeft === 0) {
+                alert('Timer finished! Time for a break.');
+                timerRunning = false;
+            }
+        }
+        
+        // Update display initially
+        updateTimerDisplay();
+    </script>
+</body>
+</html>
